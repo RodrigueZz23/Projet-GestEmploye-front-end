@@ -1,0 +1,88 @@
+<div class="employee-edit-container">
+  <mat-card class="employee-edit-card">
+    <mat-card-header class="employee-edit-header">
+      <mat-card-title class="employee-edit-title">
+        Modifier l'employé
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="employee-edit-content">
+      <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="employee-form-field">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">
+              L'email est requis
+            </mat-error>
+            <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">
+              Format d'email invalide
+            </mat-error>
+          </mat-form-field>
+
+          <!-- First Name -->
+          <mat-form-field appearance="outline" class="employee-form-field">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="firstName">
+            <mat-error *ngIf="employeeForm.get('firstName')?.hasError('required')">
+              Le prénom est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Last Name -->
+          <mat-form-field appearance="outline" class="employee-form-field">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="lastName">
+            <mat-error *ngIf="employeeForm.get('lastName')?.hasError('required')">
+              Le nom est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Position -->
+          <mat-form-field appearance="outline" class="employee-form-field">
+            <mat-label>Poste</mat-label>
+            <input matInput formControlName="position">
+            <mat-error *ngIf="employeeForm.get('position')?.hasError('required')">
+              Le poste est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Salary -->
+          <mat-form-field appearance="outline" class="employee-form-field">
+            <mat-label>Salaire</mat-label>
+            <input matInput formControlName="salary" type="number">
+            <mat-error *ngIf="employeeForm.get('salary')?.hasError('required')">
+              Le salaire est requis
+            </mat-error>
+            <mat-error *ngIf="employeeForm.get('salary')?.hasError('min')">
+              Le salaire doit être positif
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            mat-raised-button
+            class="save-button"
+            [disabled]="!employeeForm.valid"
+          >
+            <mat-icon>save</mat-icon>
+            Modifier
+          </button>
+
+          <button
+            type="button"
+            mat-button
+            class="cancel-button"
+            (click)="onCancel()"
+          >
+            <mat-icon>cancel</mat-icon>
+            Annuler
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,195 @@
+/* Style pour le formulaire de modification d'employé */
+.employee-edit-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.employee-edit-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.employee-edit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.employee-edit-header {
+  background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%);
+  color: white;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.employee-edit-header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+
+.employee-edit-card:hover .employee-edit-header::after {
+  animation: shimmer 1.5s ease;
+}
+
+.employee-edit-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.employee-edit-content {
+  padding: 28px 24px;
+}
+
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.employee-form-field {
+  width: 100%;
+}
+
+/* Style pour les champs de formulaire outline */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #6A11CB;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  margin: 0;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-flex {
+  padding: 0 12px;
+  margin-top: 8px;
+}
+
+/* Style pour les labels */
+.mat-form-field-label {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: #6A11CB !important;
+}
+
+/* Style pour l'input */
+.mat-input-element {
+  color: #333;
+  padding: 8px 0;
+}
+
+/* Boutons */
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.save-button {
+  background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%) !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3) !important;
+  transition: all 0.3s ease !important;
+  min-width: 120px;
+}
+
+.save-button:hover:not([disabled]) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(106, 17, 203, 0.4) !important;
+}
+
+.save-button:disabled {
+  background: #cccccc !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.cancel-button {
+  background: linear-gradient(135deg, #8E24AA 0%, #5E35B1 100%) !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(142, 36, 170, 0.3) !important;
+  transition: all 0.3s ease !important;
+  min-width: 120px;
+}
+
+.cancel-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(142, 36, 170, 0.4) !important;
+}
+
+/* Icônes dans les boutons */
+.form-actions .material-icons {
+  font-size: 18px;
+  margin-right: 8px;
+  color: white !important;
+}
+
+/* Style pour les erreurs */
+mat-error {
+  font-size: 0.75rem;
+  margin-top: 4px;
+  color: #E91E63;
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .employee-edit-container {
+    padding: 15px;
+  }
+
+  .employee-edit-content {
+    padding: 20px 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .save-button,
+  .cancel-button {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Animation de secousse pour les erreurs */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Animation de brillance pour l'en-tête */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

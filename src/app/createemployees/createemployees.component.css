@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+* {
+  font-family: "Rubik", sans-serif !important;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ body {
+           font-family: "Rubik", sans-serif !important;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .reservation-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        mat-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        mat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        mat-card-header {
+             background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%);
+            color: white;
+            padding: 24px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        mat-card-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+        }
+
+        mat-card:hover mat-card-header::after {
+            animation: shimmer 1.5s ease;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        mat-card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        mat-card-content {
+            padding: 28px 24px;
+        }
+
+        .reservation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        mat-form-field {
+            width: 100%;
+        }
+
+        .mat-form-field-appearance-fill .mat-form-field-flex {
+            background-color: rgba(245, 245, 245, 0.6);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+            background-color: rgba(63, 81, 181, 0.05);
+            box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+        }
+
+        .mat-form-field.mat-focused .mat-form-field-label {
+            color: #3f51b5;
+        }
+
+        .mat-form-field.mat-focused .mat-form-field-ripple {
+            background-color: #3f51b5;
+        }
+
+        button[type="submit"] {
+            margin-top: 10px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(63, 81, 181, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(63, 81, 181, 0.4);
+            color: white;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(63, 81, 181, 0.4);
+            color: white;
+        }
+
+        button[type="submit"]:disabled {
+            background: #cccccc;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .employee-list-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #3f51b5;
+            font-weight: 500;
+            padding: 14px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .employee-list-link:hover {
+            background-color: #3f51b5;
+            color: white;
+            box-shadow: 0 6px 15px rgba(63, 81, 181, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row mat-form-field {
+            flex: 1;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            body {
+                padding: 15px;
+            }
+
+            mat-card-content {
+                padding: 20px 16px;
+            }
+        }
+
+        /* Animation pour les erreurs de formulaire */
+        mat-error {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Style pour les icônes */
+        .material-icons {
+            color: rgba(0, 0, 0, 0.54);
+        }
+
+        .mat-form-field-appearance-fill.mat-focused .material-icons {
+            color: #3f51b5;
+        }
+
+        .material-icons {
+  font-family: 'Material Icons' !important;
+}

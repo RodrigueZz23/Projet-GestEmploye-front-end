@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+* {
+  font-family: "Rubik", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Styles pour la carte des employés */
+.employee-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 16px;
+  font-family: "Rubik", sans-serif;
+}
+
+/* En-tête de la carte */
+.card-header {
+  background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%);
+  color: white;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-family: "Rubik", sans-serif;
+  color: white;
+}
+
+.title-icon {
+  margin-right: 12px;
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  color: white;
+}
+
+.card-subtitle {
+  opacity: 0.9;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Rubik", sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.header-actions {
+  margin-left: 16px;
+}
+
+.add-button {
+  border-radius: 24px;
+  padding: 0 20px;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: "Rubik", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Contenu de la carte */
+.card-content {
+  padding: 0;
+}
+
+/* Conteneur du tableau */
+.table-container {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Tableau */
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Rubik", sans-serif;
+}
+
+/* En-têtes de colonnes */
+.table-header {
+  background-color: #f5f7fa;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e1e5eb;
+  font-family: "Rubik", sans-serif;
+  letter-spacing: 0.3px;
+}
+
+/* Cellules du tableau */
+.table-cell {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 14px;
+  color: #4a5568;
+  font-family: "Rubik", sans-serif;
+}
+
+/* Cellules spécifiques */
+.id-cell {
+  font-weight: 500;
+  color: #3f51b5;
+}
+
+.email-cell {
+  color: #2196f3;
+  font-weight: 500;
+}
+
+.salary-cell {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+/* Lignes du tableau */
+.table-header-row {
+  height: 56px;
+}
+
+.table-row {
+  height: 64px;
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Actions */
+.actions-header {
+  text-align: center;
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.actions-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.action-btn {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.edit-btn:hover {
+  background-color: rgba(63, 81, 181, 0.1);
+}
+
+.delete-btn:hover {
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* État vide */
+.no-data-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: "Rubik", sans-serif;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #b0bec5;
+  margin-bottom: 16px;
+}
+
+.no-data-title {
+  color: #546e7a;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.no-data-subtitle {
+  color: #90a4ae;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.no-data-button {
+  border-radius: 24px;
+  padding: 0 24px;
+  font-weight: 500;
+  font-family: "Rubik", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.no-data-button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    margin-left: 0;
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  .add-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .table-header,
+  .table-cell {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Améliorations supplémentaires pour Rubik */
+.mat-button, .mat-raised-button, .mat-icon-button, .mat-stroked-button, .mat-flat-button {
+  font-family: "Rubik", sans-serif !important;
+}
+
+.mat-card {
+  font-family: "Rubik", sans-serif;
+}
+
+/* Styles spécifiques pour les icônes Material */
+mat-icon {
+  font-family: 'Material Icons' !important;
+}
